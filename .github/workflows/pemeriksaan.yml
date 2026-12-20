@@ -1,0 +1,38 @@
+name: Pemeriksaan Website
+
+on:
+  push:
+    branches:
+      - main
+      - feat/homepage-website-publik
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  pemeriksaan:
+    name: Pemeriksaan kualitas dan build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pasang dependensi
+        run: npm install
+
+      - name: Periksa lint
+        run: npm run lint
+
+      - name: Periksa TypeScript
+        run: npm run typecheck
+
+      - name: Build produksi
+        run: npm run build

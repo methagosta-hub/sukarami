@@ -1,0 +1,22 @@
+{
+  "candidate": "bandar-jaya-canonical-schema",
+  "version": "0.1.0-blocked",
+  "status": "BLOCKED",
+  "source": {
+    "kind": "read-only Supabase catalog metadata",
+    "postgres_major": 17,
+    "schemas": ["public", "private"],
+    "tables": 116,
+    "views": 1,
+    "functions": 112,
+    "triggers": 98,
+    "policies": 149,
+    "extensions": ["pg_stat_statements", "pgcrypto", "plpgsql", "postgis", "supabase_vault", "uuid-ossp"]
+  },
+  "baseline_sql": null,
+  "baseline_sql_sha256": null,
+  "reason_blocked": "Full schema-only dump with complete definitions for indexes, sequences, functions, RPC, triggers, views, RLS policies, and grants is not available. Metadata-only reconstruction would be unsafe.",
+  "personal_data_exported": false,
+  "production_mutations": false,
+  "auth_storage_internal_schema_included": false
+}

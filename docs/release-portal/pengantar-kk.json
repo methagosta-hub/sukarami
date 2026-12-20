@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 2,
+  "name": "Surat Pengantar KK",
+  "code": "471.1.4 - Surat Pengantar KK",
+  "classification": "471.1.4",
+  "parties": [
+    {
+      "id": "pemohon",
+      "label": "Pemohon",
+      "source": "pemohon",
+      "required": true,
+      "mustDifferFrom": [],
+      "fields": [
+        "nama_lengkap",
+        "nik",
+        "nomor_kartu_keluarga",
+        "alamat"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "282a4a9a-1cbd-4a55-9ef3-c5cce492d4ce",
+      "type": "header",
+      "label": "Kop surat",
+      "text": "PEMERINTAH KABUPATEN MUSI BANYUASIN\nKECAMATAN SEKAYU\nDESA Sukarami",
+      "rows": [],
+      "alignment": "center",
+      "enabled": true
+    },
+    {
+      "id": "1a2a2503-e5f7-4076-b85c-fc22d7dbc4ba",
+      "type": "title",
+      "label": "Judul",
+      "text": "SURAT PENGANTAR",
+      "rows": [],
+      "alignment": "center",
+      "enabled": true
+    },
+    {
+      "id": "bdb4b682-3a17-45fd-ad98-f0e6948d0072",
+      "type": "metadata",
+      "label": "Metadata",
+      "text": "Nomor: {{nomor_surat}}",
+      "rows": [],
+      "alignment": "left",
+      "enabled": true,
+      "metadataRows": [
+        {
+          "id": "85f80aaa-f17b-427d-8079-fd43cbd23c17",
+          "label": "No.",
+          "key": "nomor_surat",
+          "enabled": true
+        },
+        {
+          "id": "86ae361f-a79b-4b49-9be1-cd90df52625f",
+          "label": "Perihal",
+          "key": "perihal",
+          "enabled": true
+        },
+        {
+          "id": "6efd5fd4-4167-4ba0-aa48-01d64a706135",
+          "label": "Lampiran",
+          "key": "lampiran",
+          "enabled": true
+        }
+      ],
+      "hideEmptyAttachment": true
+    },
+    {
+      "id": "00939c80-a77d-4355-9f49-706ad93e8bc8",
+      "type": "recipient",
+      "label": "Tujuan surat",
+      "text": "",
+      "rows": [],
+      "alignment": "left",
+      "enabled": true,
+      "recipient": {
+        "prefix": "Kepada Yth.",
+        "name": "Kepala Dinas Kependudukan dan Pencatatan Sipil",
+        "agency": "Kabupaten Musi Banyuasin",
+        "address": "di Tempat"
+      }
+    },
+    {
+      "id": "94bde67f-7a96-40ad-9eb3-eb12b821513d",
+      "type": "paragraph",
+      "label": "Paragraf",
+      "text": "Yang bertanda tangan di bawah ini, Kepala Desa Sukarami, Kecamatan Sekayu, Kabupaten Musi Banyuasin, menerangkan bahwa:",
+      "rows": [],
+      "alignment": "left",
+      "enabled": true
+    },
+    {
+      "id": "865ace46-7459-408a-8fe0-ef8f98641519",
+      "type": "identity",
+      "label": "Identitas pihak",
+      "text": "",
+      "rows": [
+        {
+          "id": "kk0",
+          "label": "Nama Lengkap",
+          "key": "nama_lengkap",
+          "format": "plain",
+          "empty": "dash"
+        },
+        {
+          "id": "kk1",
+          "label": "NIK",
+          "key": "nik",
+          "format": "plain",
+          "empty": "dash"
+        },
+        {
+          "id": "kk2",
+          "label": "Nomor Kartu Keluarga",
+          "key": "nomor_kartu_keluarga",
+          "format": "plain",
+          "empty": "dash"
+        },
+        {
+          "id": "kk3",
+          "label": "Alamat",
+          "key": "alamat",
+          "format": "plain",
+          "empty": "dash"
+        }
+      ],
+      "alignment": "left",
+      "enabled": true,
+      "partyId": "pemohon"
+    },
+    {
+      "id": "682196f7-d0d9-4cba-86c6-56db8c2765b7",
+      "type": "paragraph",
+      "label": "Paragraf",
+      "text": "Dengan ini dimohon pelayanan administrasi kependudukan berupa Kartu Keluarga untuk penduduk sebagaimana identitas di atas. Dokumen persyaratan pendukung disampaikan kepada instansi yang berwenang sesuai ketentuan.",
+      "rows": [],
+      "alignment": "left",
+      "enabled": true
+    },
+    {
+      "id": "a4403755-f16b-4d62-948a-b812684e7553",
+      "type": "signature",
+      "label": "Tanda tangan",
+      "text": "Sukarami, {{tanggal_surat}}",
+      "rows": [],
+      "alignment": "left",
+      "enabled": true
+    },
+    {
+      "id": "bd3a6a5f-0598-4ad2-a580-5e48fe3e561d",
+      "type": "footer",
+      "label": "Footer",
+      "text": "DOKUMEN RESMI – DESA Sukarami",
+      "rows": [],
+      "alignment": "left",
+      "enabled": true
+    }
+  ],
+  "fields": [
+    {
+      "key": "nama_lengkap",
+      "label": "Nama lengkap",
+      "category": "Kependudukan",
+      "type": "text",
+      "id": "resident-nama_lengkap",
+      "enabled": true,
+      "required": true,
+      "source": "resident",
+      "options": [],
+      "order": 1
+    },
+    {
+      "key": "nik",
+      "label": "Nomor NIK",
+      "category": "Kependudukan",
+      "type": "text",
+      "id": "resident-nik",
+      "enabled": true,
+      "required": true,
+      "source": "resident",
+      "options": [],
+      "order": 2
+    },
+    {
+      "key": "nomor_kartu_keluarga",
+      "label": "Nomor KK",
+      "category": "Kartu keluarga",
+      "type": "text",
+      "id": "resident-nomor_kartu_keluarga",
+      "enabled": true,
+      "required": true,
+      "source": "resident",
+      "options": [],
+      "order": 3
+    },
+    {
+      "key": "alamat",
+      "label": "Alamat",
+      "category": "Alamat dan wilayah",
+      "type": "address",
+      "id": "resident-alamat",
+      "enabled": true,
+      "required": true,
+      "source": "resident",
+      "options": [],
+      "order": 4
+    }
+  ],
+  "signers": [
+    {
+      "id": "22bab03b-3144-47fa-8f32-f8a48ef896d3",
+      "label": "Kepala Desa Sukarami",
+      "nameKey": "nama_kepala_desa",
+      "role": "Pejabat desa"
+    }
+  ]
+}

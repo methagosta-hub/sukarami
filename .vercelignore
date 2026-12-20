@@ -1,0 +1,6 @@
+﻿.next-upstream-test/
+.runtime-dashboard-test-*/
+playwright-report/
+test-results/
+.playwright-cli/
+.agents/

@@ -1,0 +1,1 @@
+grant update (konfigurasi) on table public.desa to service_role;

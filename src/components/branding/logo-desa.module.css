@@ -1,0 +1,9 @@
+.regionalEmblem:global(.brand-lockup__emblem) {
+  background: none;
+  mask: none;
+  object-fit: contain;
+}
+
+:global(.site-header) .regionalEmblem {
+  filter: drop-shadow(0 0 1px #183b30) drop-shadow(0 0 1px #183b30);
+}

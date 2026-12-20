@@ -1,0 +1,21 @@
+# Matriks kompatibilitas baseline
+
+Kandidat DDM bertanda database-baseline-20261207. Scan DDL statik menemukan 115 deklarasi CREATE TABLE, 110 CREATE OR REPLACE FUNCTION, dan 154 CREATE POLICY. Angka itu menghitung pernyataan teks, tanpa menyatakan jumlah objek efektif. Empat artefak cocok SHA-256 dan ukuran manifest. Skema database production yang berjalan belum diakses. Matriks mencatat perbedaan yang dapat dibuktikan dari source. **Diff lengkap katalog tabel, kolom, constraint, index, view, fungsi, trigger, policy, dan grant masih BLOCKED** hingga kedua skema bisa diekspor dan dibandingkan pada lingkungan yang disetujui.
+
+| Modul | Bukti / lokasi perbedaan | Status dan risiko | Rekomendasi dan dependensi |
+| --- | --- | --- | --- |
+| Penandatanganan | DDM master-schema-live.sql memuat alur_penandatanganan_surat. Replay repo 20261129041334 gagal historis karena dependency ini. | PARTIAL · kritis | Cocokkan kolom, FK, transisi, grants, dan akses penanda tangan. Perlu katalog dan uji dua peran. |
+| Hybrid Studio | src/app/perangkat/(app)/templat-surat/studio/actions.ts memanggil publish_hybrid_master. SQL kandidat berada di docs/sql, di luar replay normal. | BLOCKED · kritis | Pilih DDL yang disetujui, uji simpan/publish dan versi yang dipatok. Perlu RLS, trigger sync dan paket migrasi formal. |
+| Service Management Studio | Migrasi 20261213173225 dan actions pelayanan bergantung pada kategori_pelayanan. Nama tersebut tidak ditemukan di DDL DDM. | FAIL · tinggi | Terapkan delta tervalidasi, mudahkan diff tabel, FK, index, policy dan sinkronisasi kategori. |
+| Formulir dinamis | Migrasi 20261213143000, 20261213222852, 20261213224612, 20261214020000 dan kontrak Web/PWA. SQL production memuat preflight fingerprint. | PARTIAL · kritis | Verifikasi definisi RPC sebelum patch, perubahan tipe, step numerik, field unggah, version pin, dan payload Web/PWA dengan fixture. |
+| Identitas multipihak dan alamat | src/lib/perangkat/party-identity-template.ts, migrasi 20261202020745 dan 20261213113000, plus templat V2. | PARTIAL · tinggi | Uji pihak dengan label serupa, token stabil dan snapshot alamat. Perlu fixture surat multipihak dan definisi SQL efektif. |
+| Mandat dan penomoran | Rangkaian migrasi 20261202005038 sampai 20261202022500, API mandat dan finalisasi. | PARTIAL · kritis | Cocokkan FK, lifecycle mandat, fungsi nomor, sequence dan lock. Uji penomoran bersamaan/bulan baru. |
+| PDF dan QR | API perangkat/surat-arsip, migrasi 20261129160805 dan 20261130060756, serta Storage. | PARTIAL · kritis | Uji bucket/policy, hash, unduh pemilik, status final, dan persetujuan kebijakan QR yang mengarah ke PDF publik. |
+| Portal warga | Migrasi 20261130060747, 20261201144345 serta delta portal Desember. | PARTIAL · tinggi | Bandingkan signature RPC dan bentuk JSON katalog, riwayat, pengajuan, perbaikan dan surat per kanal. |
+| Auth Web/PWA | Migrasi 20261212224939 menambah jalur kode akses. portal_warga_login_gate tidak ditemukan di DDL DDM. | FAIL · kritis | Rekonsiliasi fungsi kode, rate limit, link ke akun/penduduk, revoke dan Auth settings. Uji NIK sebagai identitas dan kode akses sebagai kredensial pada jalur PWA aktual. |
+| Lampiran privat | PWA api/warga/attachments, migrasi 20261213222852 dan kontrak Storage. | PARTIAL · kritis | Uji isi, limit, path/ownership, perbaikan, cleanup gagal dan pengulangan. Perlu bucket dan policy aktual. |
+| Notifikasi | Migrasi 20261130094726 sampai 20261130095009 dan src/components/perangkat/notification-center.tsx. | PARTIAL · tinggi | Bandingkan publikasi realtime/trigger dan hak lintas peran. Seed data master tanpa riwayat notifikasi. |
+| Kependudukan dan administrasi | Migrasi 20261203145724, 20261203175038, 20261204035953 dan model penduduk/KK. | PARTIAL · kritis | Cek alur pindah/anggota KK, integritas referensial, indeks dan statistik agregat. Gunakan data sintetis. |
+| Peta kependudukan | Migrasi 20261202132344, 20261203034926, seri 20261204–09 dan public/geo. | PARTIAL · kritis | Uji PostGIS, view/RPC, policy peta publik vs privat, konfigurasi layer netral. Perlu fixture geometri tanpa rumah riil. |
+
+Ekspor inventory terstruktur dan bandingkan definisi dengan [rencana golden baseline](GOLDEN_DATABASE_BASELINE_PLAN.md). Status cloud tetap BLOCKED selama akses TEST belum disetujui.

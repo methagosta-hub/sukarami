@@ -1,0 +1,12 @@
+# Integrasi engine existing dan n8n
+
+| Pendekatan, lokasi acuan | Keamanan dan kompleksitas | Portabilitas, observability, idempotensi dan recovery |
+| --- | --- | --- |
+| CLI JSON, DDM Provision*.cjs dan UpdateEngine.cjs | Risiko sedang, kompleksitas rendah. Gunakan executable/argumen tetap, JSON lewat stdin, dan referensi secret. Hindari shell interpolation serta secret pada argv. | Cocok untuk adaptor dan pilot lokal; portabilitas bergantung CLI/Windows assumptions. Stdout JSON sanitasi, stderr terpisah, checkpoint eksternal. Exit code tanpa receipt perlu reconcile. |
+| REST internal, kontrak baru di atas adapter DDM | Risiko tinggi tanpa autentikasi jaringan, kompleksitas sedang. Batasi endpoint dan issuer, autentikasi layanan serta otorisasi per target. | Portabel bagi n8n Cloud/self-hosted. Gunakan job ID, correlation ID, API status, replay/idempotency store dan respons 202 untuk operasi panjang. |
+| Worker/container per job, DDM engine CJS dan runtime toolchain | Risiko rendah jika isolasi benar, kompleksitas sedang–tinggi. Pin image, egress per provider, mount scratch per tugas, secret sementara. | Portabilitas baik setelah jalur Windows dan dependency CLI diaudit. Log terstruktur, deadline, lease dan retry tanpa reuse state lintas desa. |
+| Sub-workflow n8n, HTTP Request dan Error Workflow | Risiko sedang jika detail vendor dan secret tersebar, kompleksitas rendah untuk orkestrasi dan tinggi untuk port algoritme. | Baik untuk step declarative dan review visual. Idempotensi perlu registry durabel. Recovery bergantung checkpoint dan receipt engine. |
+
+**Pilihan:** adaptor CLI JSON untuk validasi engine/pilot, worker terisolasi untuk eksekusi reguler, REST internal tipis sebagai antarmuka job, dan sub-workflow n8n untuk orkestrasi. Kontrak request minimal punya schemaVersion, runId, villageId, expectedTargetRefs, releaseDigest, action, mode dan credentialRefs. Respons punya stage, job/status, changedResourceIds, evidenceRefs, retryable/errorCode serta correlationId. Perlu persetujuan filesystem TEST sebelum menguji fixture runner.
+
+n8n mengelola antrean, jadwal, approval, pemantauan dan notifikasi. Engine mengelola hash, verification preflight, three-way diff, prepare, bootstrap terurut, kompatibilitas dan update. Registry mengelola lock dan receipt. Untuk retry, n8n menanyakan status job yang sama. Worker memeriksa resource versus receipt sebelum mutasi. Preview dan promosi memakai keputusan eksplisit serta bukti health. Lihat [audit reuse](DESA_DIGITAL_MANAGER_REUSE_AUDIT.md) dan [alur](N8N_WORKFLOW_ARCHITECTURE.md).

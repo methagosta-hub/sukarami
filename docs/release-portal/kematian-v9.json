@@ -1,0 +1,408 @@
+{
+  "code": "474.3 - SURAT KETERANGAN KEMATIAN - V2",
+  "name": "SURAT KETERANGAN KEMATIAN - V2",
+  "blocks": [
+    {
+      "id": "91f01dd9-b6f9-47b5-aa2c-a5ae8c007f83",
+      "rows": [],
+      "text": "PEMERINTAH KABUPATEN MUSI BANYUASIN\nKECAMATAN SEKAYU\nDESA Sukarami",
+      "type": "header",
+      "label": "Kop surat",
+      "enabled": true,
+      "alignment": "center"
+    },
+    {
+      "id": "475e3857-4d75-4c4f-8406-187a4845b7f2",
+      "rows": [],
+      "text": "SURAT KETERANGAN KEMATIAN\nNomor: {{nomor_surat}}",
+      "type": "title",
+      "label": "Judul",
+      "enabled": true,
+      "alignment": "center"
+    },
+    {
+      "id": "945ecb5c-f3f3-42d1-8ccb-3cd0b936129f",
+      "rows": [],
+      "text": "Yang bertanda tangan di bawah ini, Kepala Desa Sukarami, Kecamatan Sekayu, Kabupaten Musi Banyuasin, menerangkan bahwa warga berikut",
+      "type": "paragraph",
+      "label": "",
+      "enabled": true,
+      "alignment": "left"
+    },
+    {
+      "id": "bf5b98c9-fbb8-4004-8b71-cc4ecc4b00df",
+      "rows": [
+        {
+          "id": "4e183cee-d4bd-4da8-8e2b-3bbaa0dfb809",
+          "key": "party_party_34e48aec8767484f96586f1536b704ec_nama_lengkap",
+          "empty": "dash",
+          "label": "Nama Lengkap",
+          "format": "plain"
+        },
+        {
+          "id": "a3e2e00d-0fcd-4c82-be24-ca68804b0604",
+          "key": "party_party_34e48aec8767484f96586f1536b704ec_nik",
+          "empty": "dash",
+          "label": "NIK",
+          "format": "plain"
+        },
+        {
+          "id": "f06350b4-99a9-476c-a0f3-8e285f69cf8f",
+          "key": "party_party_34e48aec8767484f96586f1536b704ec_jenis_kelamin",
+          "empty": "dash",
+          "label": "Jenis Kelamin",
+          "format": "plain"
+        },
+        {
+          "id": "b6cf55a1-eb68-4ed2-9c63-87b653456ac0",
+          "key": "party_party_34e48aec8767484f96586f1536b704ec_alamat",
+          "empty": "dash",
+          "label": "Alamat",
+          "format": "plain"
+        }
+      ],
+      "text": "",
+      "type": "identity",
+      "label": "",
+      "enabled": true,
+      "partyId": "party_34e48aec8767484f96586f1536b704ec",
+      "alignment": "left"
+    },
+    {
+      "id": "14010819-d6bd-4636-ace6-f236820357c2",
+      "rows": [],
+      "text": "",
+      "type": "spacer",
+      "label": "Baris kosong",
+      "enabled": true,
+      "spaceMm": 4,
+      "alignment": "left"
+    },
+    {
+      "id": "6485d2f3-16bc-4f54-9ac9-1b184c382a01",
+      "rows": [],
+      "text": "telah meninggal dunia dengan keterangan berikut.",
+      "type": "paragraph",
+      "label": "Paragraf",
+      "enabled": true,
+      "alignment": "left"
+    },
+    {
+      "id": "7c809f0f-bb0d-4c38-8391-565a52df20ac",
+      "rows": [
+        {
+          "id": "4895270b-2b46-4497-b197-3a2029f59f09",
+          "key": "custom_pada_hari_apa_almarhum_meninggal",
+          "empty": "dash",
+          "label": "Hari",
+          "format": "plain"
+        },
+        {
+          "id": "3143eb87-987a-40ec-8713-9355180cc621",
+          "key": "custom_kapan_almarhum_meninggal_dunia",
+          "empty": "dash",
+          "label": "Tanggal",
+          "format": "date"
+        },
+        {
+          "id": "ffcaee6c-9509-4f48-b82b-7f57be3c1636",
+          "key": "custom_jam_berapa_almarhum_meninggal",
+          "empty": "dash",
+          "label": "Waktu",
+          "format": "time"
+        },
+        {
+          "id": "903088db-4a2c-41d9-99fa-63644d6e7c53",
+          "key": "custom_mengapa_almarhum_meninggal_apa_penyebabnya",
+          "empty": "dash",
+          "label": "Penyebab",
+          "format": "plain"
+        },
+        {
+          "id": "2b0643da-fe91-4d52-a184-566341deaf65",
+          "key": "custom_alamrhum_akan_dimakamkan_dimana",
+          "empty": "dash",
+          "label": "Alamat pemakaman",
+          "format": "plain"
+        }
+      ],
+      "text": "",
+      "type": "table",
+      "label": "",
+      "enabled": true,
+      "alignment": "left"
+    },
+    {
+      "id": "b8de305f-78c3-440d-ab0e-df426d7cbc28",
+      "rows": [],
+      "text": "",
+      "type": "spacer",
+      "label": "Baris kosong",
+      "enabled": true,
+      "spaceMm": 4,
+      "alignment": "left"
+    },
+    {
+      "id": "40d1147c-962b-406f-a59e-3e2dae1cbd86",
+      "rows": [],
+      "text": "Berdasarkan keterangan pelapor berikut.",
+      "type": "paragraph",
+      "label": "Paragraf",
+      "enabled": true,
+      "alignment": "left"
+    },
+    {
+      "id": "cf7f27cf-4930-4aa1-bd6f-0c80254d4d0c",
+      "rows": [
+        {
+          "id": "58b793b2-e250-4f9b-a6cd-f5389f70bdb8",
+          "key": "nama_lengkap",
+          "empty": "dash",
+          "label": "Nama Lengkap",
+          "format": "plain"
+        },
+        {
+          "id": "89bf0a85-14f1-4ef7-80a6-93f0a85ed947",
+          "key": "nik",
+          "empty": "dash",
+          "label": "NIK",
+          "format": "plain"
+        }
+      ],
+      "text": "",
+      "type": "identity",
+      "label": "",
+      "enabled": true,
+      "partyId": "party_5cf69ba06d624160bb737cc7b050fbdf",
+      "alignment": "left"
+    },
+    {
+      "id": "a1587ac1-abe2-45c3-85af-8ee11a695a73",
+      "rows": [],
+      "text": "Demikian surat Keterangan Kematian ini dibuat dan untuk dipergunakan sebagaimana mestinya.",
+      "type": "paragraph",
+      "label": "Paragraf",
+      "enabled": true,
+      "alignment": "left"
+    },
+    {
+      "id": "2c2caf42-f3e6-4fdf-975d-05121c5d341d",
+      "rows": [],
+      "text": "",
+      "type": "spacer",
+      "label": "Baris kosong",
+      "enabled": true,
+      "spaceMm": 4,
+      "alignment": "left"
+    },
+    {
+      "id": "3225bb38-9e3f-4d37-8b4f-4fdbe7ef26d0",
+      "rows": [],
+      "text": "Sukarami, {{tanggal_surat}}",
+      "type": "signature",
+      "label": "Tanda tangan",
+      "enabled": true,
+      "alignment": "left"
+    },
+    {
+      "id": "58c12156-84fe-416f-88bf-2ec6b3d07d64",
+      "rows": [],
+      "text": "DOKUMEN RESMI – DESA Sukarami",
+      "type": "footer",
+      "label": "Footer",
+      "enabled": true,
+      "alignment": "left"
+    }
+  ],
+  "fields": [
+    {
+      "id": "c2a59bf7-cc10-4d40-a019-56bf14e25688",
+      "key": "party_party_34e48aec8767484f96586f1536b704ec_nama_lengkap",
+      "type": "text",
+      "label": "Nama lengkap almarhum",
+      "order": 1,
+      "source": "custom",
+      "enabled": true,
+      "options": [],
+      "category": "Almarhum",
+      "required": true
+    },
+    {
+      "id": "b980c0e8-fba2-4766-a2cf-1ef749a18f96",
+      "key": "party_party_34e48aec8767484f96586f1536b704ec_nik",
+      "type": "text",
+      "label": "NIK almarhum",
+      "order": 2,
+      "source": "custom",
+      "enabled": true,
+      "options": [],
+      "category": "Almarhum",
+      "required": true,
+      "validation": {
+        "pattern": "^[0-9]{16}$"
+      }
+    },
+    {
+      "id": "98dcb1e2-4f1e-431b-9813-fabec51852e4",
+      "key": "party_party_34e48aec8767484f96586f1536b704ec_jenis_kelamin",
+      "type": "scroll_select",
+      "label": "Jenis kelamin almarhum",
+      "order": 3,
+      "source": "custom",
+      "enabled": true,
+      "options": [
+        "Laki-laki",
+        "Perempuan"
+      ],
+      "category": "Almarhum",
+      "required": true
+    },
+    {
+      "id": "173c471a-c433-4646-aca5-2c27bc31e2b5",
+      "key": "party_party_34e48aec8767484f96586f1536b704ec_alamat",
+      "type": "textarea",
+      "label": "Alamat almarhum",
+      "order": 4,
+      "source": "custom",
+      "enabled": true,
+      "options": [],
+      "category": "Almarhum",
+      "required": true
+    },
+    {
+      "id": "aac77312-fce4-456c-98fe-e481bf006fc2",
+      "key": "custom_pada_hari_apa_almarhum_meninggal",
+      "type": "scroll_select",
+      "label": "Hari meninggal",
+      "order": 5,
+      "source": "custom",
+      "enabled": true,
+      "options": [
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Kamis",
+        "Jumat",
+        "Sabtu",
+        "Minggu"
+      ],
+      "category": "Surat Keterangan Kematian",
+      "required": true
+    },
+    {
+      "id": "21dcb2d1-16c1-4c58-83f5-6c6fb7669356",
+      "key": "custom_kapan_almarhum_meninggal_dunia",
+      "type": "date",
+      "label": "Tanggal meninggal dunia",
+      "order": 6,
+      "source": "custom",
+      "enabled": true,
+      "options": [],
+      "category": "Surat Keterangan Kematian",
+      "required": true
+    },
+    {
+      "id": "760ffbf5-db13-41c9-a763-ab286babf8a8",
+      "key": "custom_jam_berapa_almarhum_meninggal",
+      "type": "time",
+      "label": "Waktu meninggal dunia",
+      "order": 7,
+      "source": "custom",
+      "enabled": true,
+      "options": [],
+      "category": "Surat Keterangan Kematian",
+      "required": true
+    },
+    {
+      "id": "950db06d-fa83-4e9e-bf44-60e98c187300",
+      "key": "custom_mengapa_almarhum_meninggal_apa_penyebabnya",
+      "type": "textarea",
+      "label": "Penyebab meninggal dunia",
+      "order": 8,
+      "source": "custom",
+      "enabled": true,
+      "options": [],
+      "category": "Data tambahan",
+      "required": true
+    },
+    {
+      "id": "c943146e-0f3e-4502-ae53-52a406541bbe",
+      "key": "custom_alamrhum_akan_dimakamkan_dimana",
+      "type": "text",
+      "label": "Lokasi pemakaman",
+      "order": 9,
+      "source": "custom",
+      "enabled": true,
+      "options": [],
+      "category": "Data tambahan",
+      "required": true
+    },
+    {
+      "key": "nama_lengkap",
+      "label": "Nama lengkap",
+      "category": "Kependudukan",
+      "type": "text",
+      "id": "resident-nama_lengkap",
+      "enabled": true,
+      "required": true,
+      "source": "resident",
+      "options": [],
+      "order": 10
+    },
+    {
+      "key": "nik",
+      "label": "Nomor NIK",
+      "category": "Kependudukan",
+      "type": "text",
+      "id": "resident-nik",
+      "enabled": true,
+      "required": true,
+      "source": "resident",
+      "options": [],
+      "order": 11
+    }
+  ],
+  "parties": [
+    {
+      "id": "party_5cf69ba06d624160bb737cc7b050fbdf",
+      "label": "Pelapor",
+      "fields": [
+        "nama_lengkap",
+        "nik"
+      ],
+      "source": "pemohon",
+      "required": true,
+      "mustDifferFrom": [
+        "party_34e48aec8767484f96586f1536b704ec"
+      ]
+    },
+    {
+      "id": "party_34e48aec8767484f96586f1536b704ec",
+      "label": "Almarhum",
+      "fields": [
+        "nama_lengkap",
+        "nik",
+        "jenis_kelamin",
+        "alamat"
+      ],
+      "source": "isian_khusus",
+      "required": true,
+      "mustDifferFrom": []
+    }
+  ],
+  "signers": [
+    {
+      "id": "236fc44b-8872-4f99-9046-0ae32973b2aa",
+      "role": "Pejabat desa",
+      "label": "Kepala Desa Sukarami",
+      "nameKey": "nama_kepala_desa"
+    }
+  ],
+  "pageLayout": {
+    "paper": "A4",
+    "margin": 13,
+    "orientation": "portrait"
+  },
+  "schemaVersion": 2,
+  "classification": "474.3"
+}

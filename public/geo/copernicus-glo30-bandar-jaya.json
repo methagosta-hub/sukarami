@@ -1,0 +1,31 @@
+{
+  "dataset": "Copernicus DEM GLO-30 Public",
+  "product_type": "Digital Surface Model (DSM)",
+  "resolution_m": 30,
+  "source_tile": "Copernicus_DSM_COG_10_S03_00_E103_00_DEM",
+  "source": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_E103_00_DEM/Copernicus_DSM_COG_10_S03_00_E103_00_DEM.tif",
+  "license": "Free for the general public under Copernicus DEM licence terms.",
+  "attribution": "Copernicus DEM GLO-30 Public",
+  "crs": "EPSG:4326",
+  "bounds": {
+    "west": 103.7976388888889,
+    "south": -2.790972222222222,
+    "east": 103.92208333333333,
+    "north": -2.6581944444444443
+  },
+  "village_elevation_m": {
+    "minimum": 5.89,
+    "maximum": 63.7,
+    "percentile_2": 8.61,
+    "percentile_98": 51.43
+  },
+  "rendering": {
+    "hillshade_azimuth_degrees": 315,
+    "hillshade_altitude_degrees": 45,
+    "clip": "Desa Sukarami administrative boundary"
+  },
+  "image_size_px": {
+    "width": 448,
+    "height": 478
+  }
+}

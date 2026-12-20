@@ -1,0 +1,29 @@
+node_modules
+.next
+out
+build
+dist
+coverage
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vercel
+
+# Generated local tooling artifacts
+/studio/.sanity/
+/supabase/.temp/
+*.tsbuildinfo
+*.sql.bak
+
+/.next-portal*/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
