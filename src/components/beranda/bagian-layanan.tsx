@@ -1,3 +1,4 @@
+import { IkonDesa } from "../publik/ikon-desa";
 import Link from "next/link";
 import { ArrowUpRight, FileText, Users, House, HeartHandshake, BriefcaseBusiness, ClipboardList, MessageCircle, SearchCheck, BookOpen } from "lucide-react";
 import { daftarLayanan } from "@/data/layanan";
@@ -16,10 +17,10 @@ export function BagianLayanan({data}: {data?: HomepageContent["services"]}) {
         <JudulBagian label="LAYANAN UNTUK MASYARAKAT" judul="Urusan desa, lebih mudah dijangkau." deskripsi="Mulai dari informasi administrasi hingga penyampaian aspirasi. Temukan jalur layanan dan persyaratan yang Anda perlukan."
           sisiKanan={<span className="section-note"><span className="status-dot" />Pusat informasi pelayanan</span>} />
         <div className="services-grid">
-          {items.map((layanan) => {
+          {items.map((layanan,index) => {
             const Ikon = (layanan.iconName ? iconMap[layanan.iconName as keyof typeof iconMap] : undefined) || FileText;
             return <article className="service-card" key={layanan.id}>
-              <div className="service-card__top"><span className="service-card__number">{layanan.nomor}</span><span className="service-card__icon"><Ikon size={22} strokeWidth={1.7} /></span></div>
+              <div className="service-card__top"><span className="service-card__number">{layanan.nomor}</span><span className="service-card__icon">{layanan.iconName ? <Ikon size={32} strokeWidth={1.7} /> : <IkonDesa name={ (["letter","people","home","folder"] as const)[index % 4]} size={48} />}</span></div>
               <h3>{layanan.judul}</h3><p>{layanan.deskripsi}</p>
               <Link href={layanan.tujuan} className="service-card__link">{layanan.labelTautan}<ArrowUpRight size={16} strokeWidth={1.8} /></Link>
             </article>

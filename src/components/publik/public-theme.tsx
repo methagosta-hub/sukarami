@@ -2,23 +2,31 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Palette, X } from "lucide-react";
-import { temaSitus } from "@/components/tata-letak/theme-provider";
+import { IkonDesa } from "./ikon-desa";
+
+const motifs = { sunshine:"flower", cotton:"butterfly", forest:"tree", rainbow:"kite", lavender:"flower", midnight:"moon" } as const;
 
 const themes = [
-  { id: "digital", nama: "Digital Village", deskripsi: "Indigo dan biru lembut", warna: ["#161632", "#cbc0ff", "#f4f5fb"] },
-  ...temaSitus,
+  { id: "sunshine", nama: "Sunshine Storybook", deskripsi: "Pagi cerah di sawah", warna: ["#fff0b3","#c9e7fa","#b7d3a8"] },
+  { id: "cotton", nama: "Cotton Candy Village", deskripsi: "Kupu-kupu dan awan merah muda", warna: ["#f8c8dc","#dccdf5","#c9e7fa"] },
+  { id: "forest", nama: "Little Forest Adventure", deskripsi: "Rimbun kebun desa", warna: ["#cdeedb","#b7d3a8","#d99576"] },
+  { id: "rainbow", nama: "Rainbow Playground", deskripsi: "Layang-layang warna-warni", warna: ["#ffd875","#ef9fbd","#96d6e5","#b6dfab"] },
+  { id: "lavender", nama: "Lavender Dreamland", deskripsi: "Bunga di langit senja", warna: ["#dccdf5","#ffd5bd","#9681b6"] },
+  { id: "midnight", nama: "Moonlight Story", deskripsi: "Malam bertabur bintang", warna: ["#202d50","#877fac","#ffe597"] },
 ] as const;
+
+const legacy: Record<string, string> = { digital:"sunshine", sand:"sunshine", royal:"lavender", ocean:"rainbow", teal:"forest", terracotta:"cotton" };
 type Theme = (typeof themes)[number]["id"];
 const storageKey = "muara-teladan-public-theme";
 const PublicThemeContext = createContext<{ theme: Theme; selectTheme: (theme: Theme) => void } | null>(null);
 
 export function PublicTheme({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("digital");
+  const [theme, setTheme] = useState<Theme>("sunshine");
 
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(storageKey);
-      const restored = themes.find(({ id }) => id === stored);
+      const restored = themes.find(({ id }) => id === (stored && (legacy[stored] ?? stored)));
       // Restore the browser preference after the server's default has hydrated.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (restored) setTheme(restored.id);
@@ -38,9 +46,14 @@ export function PublicTheme({ children }: { children: ReactNode }) {
 
   return (
     <PublicThemeContext.Provider value={{ theme, selectTheme }}>
-      <div className="village-os" data-village-theme={theme}>{children}</div>
+      <div className="village-os theme-sukarami" data-village-theme={theme}>{children}</div>
     </PublicThemeContext.Provider>
   );
+}
+
+export function SkyMotif() {
+  const prefs = useContext(PublicThemeContext);
+  return <span className="sky-motif"><IkonDesa name={motifs[prefs?.theme ?? "sunshine"]} size={42} /></span>;
 }
 
 export function PublicThemePicker() {
@@ -55,7 +68,7 @@ export function PublicThemePicker() {
   }
 
   return (
-    <div className="theme-selector" onKeyDown={(event) => {
+    <div className="theme-selector" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false); }} onKeyDown={(event) => {
       if (event.key === "Escape" && expanded) close();
     }}>
       <button
@@ -84,6 +97,7 @@ export function PublicThemePicker() {
               aria-pressed={preferences.theme === id}
               onClick={() => preferences.selectTheme(id)}
             >
+              <IkonDesa name={motifs[id]} size={26} />
               <span className="theme-option__swatches" aria-hidden="true">
                 {warna.map((color) => <i key={color} style={{ backgroundColor: color }} />)}
               </span>

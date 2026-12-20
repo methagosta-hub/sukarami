@@ -4,7 +4,6 @@ import type { StatistikDemografiDesa } from "@/lib/statistik-desa";
 import { KaruselStatistik } from "./karusel-statistik";
 
 type Props = {
-  backgroundUrl?: string;
   demographic: StatistikDemografiDesa | null;
 };
 
@@ -17,7 +16,7 @@ function formatCategoryLabel(value: string) {
   return value;
 }
 
-export function BagianStatistik({ demographic, backgroundUrl }: Props) {
+export function BagianStatistik({ demographic }: Props) {
   const summary = demographic;
   const population = summary?.jumlah_penduduk ?? null;
   const area = summary?.luas_wilayah_ha ?? null;
@@ -86,7 +85,7 @@ export function BagianStatistik({ demographic, backgroundUrl }: Props) {
           </div>
         </div>
 
-        <KaruselStatistik slides={charts} backgroundUrl={backgroundUrl} />
+        <KaruselStatistik slides={charts} />
       </div>
     </section>
   );

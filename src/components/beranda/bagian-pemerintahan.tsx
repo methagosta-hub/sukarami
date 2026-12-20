@@ -1,5 +1,6 @@
+import { IkonDesa } from "../publik/ikon-desa";
 import Link from "next/link";
-import { ArrowUpRight, Landmark, Users } from "lucide-react";
+import { ArrowUpRight, Users } from "lucide-react";
 import { BaganPemerintahan } from "@/components/publik/bagan-pemerintahan";
 import type { HomepageContent } from "@/types/sanity";
 
@@ -22,7 +23,7 @@ export function BagianPemerintahan({
         </div>
         <div className="homepage-government-chart">
           {members.length ? <BaganPemerintahan members={members.slice(0, 6)} /> : (
-            <div className="homepage-government-empty"><Landmark size={25} /><strong>Struktur pemerintahan sedang disiapkan.</strong><span>Informasi akan tampil setelah diperbarui melalui CMS.</span></div>
+            <div className="homepage-government-empty"><IkonDesa name="home" size={66} /><strong>Struktur pemerintahan sedang disiapkan.</strong><span>Informasi akan tampil setelah diperbarui melalui CMS.</span></div>
           )}
         </div>
         <div className="homepage-government-note"><Users size={15} /> Susunan lengkap Pemerintah Desa, BPD, dan unsur kelembagaan dapat dibaca pada halaman Pemerintahan.</div>

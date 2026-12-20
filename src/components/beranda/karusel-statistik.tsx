@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { IkonDesa } from "../publik/ikon-desa";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { StatistikKategori } from "@/lib/statistik-desa";
 import styles from "./karusel-statistik.module.css";
 
@@ -20,9 +20,8 @@ const number = new Intl.NumberFormat("id-ID");
 const percent = new Intl.NumberFormat("id-ID", { style: "percent", maximumFractionDigits: 1 });
 const interval = 8000;
 
-export function KaruselStatistik({ slides, backgroundUrl, preset = "organicSpring" }: {
+export function KaruselStatistik({ slides, preset = "organicSpring" }: {
   slides: Slide[];
-  backgroundUrl?: string;
   preset?: keyof typeof presets;
 }) {
   const [active, setActive] = useState(0);
@@ -40,7 +39,6 @@ export function KaruselStatistik({ slides, backgroundUrl, preset = "organicSprin
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const target = useRef(0);
   const transition = useRef<number | undefined>(undefined);
-  const maskId = useId();
   const animation = presets[preset];
   const elapsed = useRef(-animation.duration);
 
@@ -98,7 +96,6 @@ export function KaruselStatistik({ slides, backgroundUrl, preset = "organicSprin
   const slide = slides[active];
   const total = slide.data.reduce((sum, item) => sum + item.jumlah, 0);
   const max = Math.max(1, ...slide.data.map((item) => item.jumlah));
-  const column = 100 / Math.max(1, slide.data.length);
   const detail = selected === null ? undefined : slide.data[selected];
 
   function describe(item: StatistikKategori) {
@@ -158,20 +155,7 @@ export function KaruselStatistik({ slides, backgroundUrl, preset = "organicSprin
           "--bar-duration": `${animation.duration}ms`,
           "--bar-peak": animation.peak,
         } as CSSProperties}>
-          {backgroundUrl && <Image className={styles.image} src={backgroundUrl} alt="" fill unoptimized />}
-          <svg className={styles.mask} aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <defs>
-              <mask id={maskId}>
-                <rect width="100" height="100" fill="white" />
-                {slide.data.map((item, index) => {
-                  const height = item.jumlah / max * 66;
-                  return <rect key={index} className={styles.cutout} x={(index + 0.18) * column} y={85 - height} width={column * 0.64} height={height} rx={Math.min(column * 0.07, 0.75)} fill="black"
-                    style={{ "--bar-delay": `${Math.min(index, 8) * animation.stagger}ms`, opacity: selected === null || selected === index ? 1 : 0.66 } as CSSProperties} />;
-                })}
-              </mask>
-            </defs>
-            <rect width="100" height="100" fill="var(--v-night-deep, #101127)" opacity=".73" mask={`url(#${maskId})`} />
-          </svg>
+
           {slide.data.length ? (
             <ul className={styles.bars}>
               {slide.data.map((item, index) => (
@@ -183,16 +167,18 @@ export function KaruselStatistik({ slides, backgroundUrl, preset = "organicSprin
                     onFocus={() => setSelected(index)}
                     onBlur={() => setSelected(null)}
                     onClick={() => setSelected(index)}>
+                    <i aria-hidden="true" className={styles.cutout} style={{ "--bar-delay": `${Math.min(index, 8) * animation.stagger}ms`, opacity: selected === null || selected === index ? 1 : 0.66 } as CSSProperties} />
                     <strong>{number.format(item.jumlah)}</strong>
                     <span>{item.label}</span>
                   </button>
                 </li>
               ))}
             </ul>
-          ) : <p className={styles.empty}>Data belum tersedia.</p>}
+          ) : <p className={styles.empty}><IkonDesa name="chart" size={60} />Data belum tersedia.</p>}
         </div>
       </div>
-      <div className={styles.detail} aria-live="polite">{detail ? describe(detail) : "Pilih batang untuk melihat rinciannya."}</div>
+      <div className={styles.pages} aria-hidden="true">{slides.map((item,index) => <i key={item.title} data-current={index === active} />)}</div>
+      <div className={styles.detail} aria-live="polite">{!slide.data.length ? slide.title : detail ? describe(detail) : "Pilih batang untuk melihat rinciannya."}</div>
     </div>
   );
 }

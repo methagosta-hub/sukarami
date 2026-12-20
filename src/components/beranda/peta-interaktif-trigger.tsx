@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPinned } from "lucide-react";
+import { IkonDesa } from "../publik/ikon-desa";
 import { PublicPopulationMap } from "@/components/perangkat/public-population-map";
 
 export function PetaInteraktifTrigger() {
@@ -14,7 +14,7 @@ export function PetaInteraktifTrigger() {
         className="button button--hero-glass bj-hero-map-trigger"
         onClick={() => setOpen(true)}
       >
-        <MapPinned size={17} />
+        <IkonDesa name="map" size={32} />
         Peta Interaktif
       </button>
       {open && <PublicPopulationMap onClose={() => setOpen(false)} />}

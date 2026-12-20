@@ -1,5 +1,6 @@
+import { IkonDesa } from "../publik/ikon-desa";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, CalendarDays, Newspaper } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarDays } from "lucide-react";
 
 export type PublicArchiveItem = {
   href: string;
@@ -55,12 +56,12 @@ export function HalamanDaftarKonten({
           <div className="public-archive__grid">
             {items.map((item) => (
               <article className="public-archive-card" key={item.href}>
-                <Link href={item.href} className="public-archive-card__media">
+                <Link href={item.href} className="public-archive-card__media" aria-label={item.title}>
                   {item.image ? (
                     <img src={item.image} alt={item.imageAlt || item.title} loading="lazy" />
                   ) : (
                     <span className="public-archive-card__placeholder">
-                      <Newspaper size={34} strokeWidth={1.2} />
+                      <IkonDesa name="book" size={58} />
                     </span>
                   )}
                 </Link>
@@ -80,7 +81,7 @@ export function HalamanDaftarKonten({
           </div>
         ) : (
           <div className="public-archive__empty">
-            <span><Newspaper size={25} /></span>
+            <span><IkonDesa name="book" size={58} /></span>
             <h2>Belum ada publikasi</h2>
             <p>{emptyMessage}</p>
           </div>

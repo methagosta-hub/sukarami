@@ -1,3 +1,4 @@
+import { IkonDesa } from "../publik/ikon-desa";
 import Link from "next/link";
 import { ArrowUpRight, Award } from "lucide-react";
 import { sanityImage } from "@/lib/sanity";
@@ -10,7 +11,7 @@ export function BagianTokoh({ data }: { data?: HomepageContent["figures"] }) {
       <div className="container">
         <div className="homepage-figures-heading">
           <div>
-            <span className="eyebrow">TELADAN DARI DESA</span>
+            <IkonDesa name="flower" size={42} /><span className="eyebrow">TELADAN DARI DESA</span>
             <h2>Menghargai kiprah dan keteladanan.</h2>
             <p>Mengenal sosok yang memberi kontribusi dan inspirasi bagi masyarakat Desa Sukarami.</p>
           </div>
@@ -23,7 +24,7 @@ export function BagianTokoh({ data }: { data?: HomepageContent["figures"] }) {
             const photo = figure.photo ? sanityImage(figure.photo, 700) : "";
             return (
               <article key={figure._id} className="homepage-figure-card">
-                <Link href={"/profil-tokoh/" + slug} className="homepage-figure-card__media">
+                <Link href={"/profil-tokoh/" + slug} className="homepage-figure-card__media" aria-label={figure.fullName}>
                   {photo ? <img src={photo} alt={figure.photoAlt || figure.fullName} loading="lazy" /> : <Award size={34} />}
                 </Link>
                 <div>

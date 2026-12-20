@@ -1,4 +1,5 @@
-import { ChartNoAxesCombined, ShieldCheck } from "lucide-react";
+import { IkonDesa } from "../publik/ikon-desa";
+import { ShieldCheck } from "lucide-react";
 import type { HomepageContent } from "@/types/sanity";
 
 export function BagianIndikatorCMS({
@@ -11,7 +12,7 @@ export function BagianIndikatorCMS({
     <section className="homepage-cms-metrics" aria-label="Indikator statistik terverifikasi">
       <div className="container">
         <div className="homepage-cms-metrics__heading">
-          <span><ChartNoAxesCombined size={17} /> INDIKATOR RESMI DESA</span>
+          <span><IkonDesa name="chart" size={30} /> INDIKATOR RESMI DESA</span>
           <small><ShieldCheck size={14} /> Telah diverifikasi</small>
         </div>
         <div className="homepage-cms-metrics__grid">

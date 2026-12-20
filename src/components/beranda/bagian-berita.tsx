@@ -1,5 +1,6 @@
+import { IkonDesa } from "../publik/ikon-desa";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Megaphone, Newspaper } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Megaphone } from "lucide-react";
 import { JudulBagian } from "@/components/ui/judul-bagian";
 import { SliderBerita } from "@/components/beranda/slider-berita";
 import type { HomepageContent } from "@/types/sanity";
@@ -47,7 +48,7 @@ export function BagianBerita({ data, announcements, activities }: {
           <div className="village-updates__lead">
             {data?.length ? <SliderBerita items={data} /> : (
               <article className="information-card">
-                <span className="information-card__icon"><Newspaper size={20} aria-hidden="true" /></span>
+                <span className="information-card__icon"><IkonDesa name="book" size={56} /></span>
                 <div><h3>Kabar dan perkembangan Sukarami</h3><p>Berita akan tampil setelah diterbitkan melalui dashboard redaksi.</p></div>
               </article>
             )}

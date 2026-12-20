@@ -1,3 +1,4 @@
+import { IkonDesa } from "../publik/ikon-desa";
 import type { HomepageContent } from "@/types/sanity";
 
 export function BagianPengantarBeranda({
@@ -12,9 +13,10 @@ export function BagianPengantarBeranda({
   return (
     <section className="homepage-welcome-section">
       <div className="container">
-        <span className="eyebrow">SELAMAT DATANG DI WEBSITE RESMI DESA Sukarami</span>
+        <IkonDesa name="home" size={114} />
+        <div><span className="eyebrow">SELAMAT DATANG DI WEBSITE RESMI DESA Sukarami</span>
         {data.pageTitle && <Heading>{data.pageTitle}</Heading>}
-        {data.introText && <p>{data.introText}</p>}
+        {data.introText && <p>{data.introText}</p>}</div>
       </div>
     </section>
   );

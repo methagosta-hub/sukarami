@@ -1,3 +1,4 @@
+import { IkonDesa } from "../publik/ikon-desa";
 import Link from "next/link";
 import { ArrowUpRight, BookOpenText, FileBadge, FolderOpen, LockKeyhole } from "lucide-react";
 import { JudulBagian } from "@/components/ui/judul-bagian";
@@ -19,10 +20,10 @@ export function BagianDokumen({data}: {data?: HomepageContent["documents"]}) {
           <div className="documents-privacy"><LockKeyhole size={16} /> Publikasi terverifikasi</div>
         </div>
         <div className="documents-grid">
-          {items.map((dokumen) => {
+          {items.map((dokumen,index) => {
             const Ikon = dokumen.icon;
             return <article className="document-card" key={dokumen.id}>
-              <div className="document-card__top"><span className="document-card__icon"><Ikon size={23} strokeWidth={1.6} /></span><span className="document-card__code">{dokumen.kode}</span></div>
+              <div className="document-card__top"><span className="document-card__icon">{index % 3 === 1 ? <Ikon size={32} strokeWidth={1.6} /> : <IkonDesa name={index % 3 ? "folder" : "book"} size={42} />}</span><span className="document-card__code">{dokumen.kode}</span></div>
               <h3>{dokumen.judul}</h3><p>{dokumen.deskripsi}</p>
               <div className="document-card__bottom"><span>Dokumen publik resmi</span><Link href={dokumen.href} target={dokumen.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" aria-label={`Buka ${dokumen.judul}`}><ArrowUpRight size={17} /></Link></div>
             </article>

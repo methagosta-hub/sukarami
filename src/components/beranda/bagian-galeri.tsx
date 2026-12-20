@@ -1,4 +1,4 @@
-import { Images } from "lucide-react";
+import { IkonDesa } from "../publik/ikon-desa";
 import { sanityImage } from "@/lib/sanity";
 import { JudulBagian } from "@/components/ui/judul-bagian";
 import type { HomepageContent } from "@/types/sanity";
@@ -33,7 +33,7 @@ export function BagianGaleri({ data }: { data?: HomepageContent["gallery"] }) {
           </div>
         ) : (
           <div className="public-archive__empty">
-            <span><Images size={25} aria-hidden="true" /></span>
+            <span><IkonDesa name="camera" size={54} /></span>
             <h3>Belum ada dokumentasi</h3>
             <p>Foto dan video akan muncul setelah diterbitkan.</p>
           </div>

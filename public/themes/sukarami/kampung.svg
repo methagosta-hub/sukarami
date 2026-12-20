@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 130">
+<defs>
+<g id="tree"><path d="M-4 0V-42H4V0" fill="#965d45"/><path d="M-14-24C-38-24-33-52-22-55-22-94 17-92 20-58 44-39 22-12-14-24" fill="#649968"/><path d="M0-17V-58M0-35l-12-11M0-44l11-9" fill="none" stroke="#35624a" stroke-width="4" stroke-linecap="round"/></g>
+<g id="house"><path d="M0 0v-42l33-24 34 24V0" fill="#ffd699"/><path d="M-10-36 31-73Q34-76 38-72L77-36Z" fill="#d77954"/><path d="M26 0v-24h15V0" fill="#a15e41"/><path d="M7-26h11v14H7zM49-26h11v14H49z" fill="#fff7ce"/></g>
+</defs>
+<path d="M0 99Q120 62 256 93T490 87Q551 73 600 99V130H0" fill="#aaca87"/>
+<use href="#tree" x="50" y="110"/><use href="#house" x="75" y="112"/><use href="#tree" x="159" y="101"/>
+<use href="#house" x="381" y="108"/><use href="#house" x="450" y="120"/><use href="#tree" x="534" y="107"/>
+<path d="M299 108V49q0-17 17-10" fill="none" stroke="#36614a" stroke-width="5"/><circle cx="317" cy="43" r="9" fill="#ffdd76"/>
+<path d="M0 110Q65 101 138 110T307 102T496 106Q545 117 600 110V130H0" fill="#528762"/>
+<path d="M200 32q8-3 13 6 2-10 12-11m18-12q6-2 12 5 2-8 9-9" fill="none" stroke="#386452" stroke-width="3" stroke-linecap="round"/>
+</svg>

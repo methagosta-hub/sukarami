@@ -42,7 +42,8 @@ export function BaganPemerintahan({ members }: { members: OrganizationMember[] }
                 fill="none"
                 stroke="var(--tema-utama)"
                 strokeWidth=".34"
-                strokeOpacity=".72"
+                strokeOpacity=".58"
+                strokeLinecap="round"
                 markerEnd="url(#bj-org-chart-arrow)"
               />
             );
@@ -54,6 +55,7 @@ export function BaganPemerintahan({ members }: { members: OrganizationMember[] }
           return (
             <article
               className="bj-org-chart-node"
+              data-root={!member.reportsToId}
               key={member._id}
               style={{ left: x + "%", top: y + "%" }}
             >

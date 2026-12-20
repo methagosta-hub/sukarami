@@ -12,7 +12,7 @@ import { BagianPengantarBeranda } from "@/components/beranda/bagian-pengantar";
 import { BagianProfil } from "@/components/beranda/bagian-profil";
 import { BagianStatistik } from "@/components/beranda/bagian-statistik";
 import { BagianTokoh } from "@/components/beranda/bagian-tokoh";
-import { getHomepageContent, sanityImage } from "@/lib/sanity";
+import { getHomepageContent } from "@/lib/sanity";
 import { getStatistikDemografiDesa } from "@/lib/statistik-desa";
 
 export const dynamic = "force-dynamic";
@@ -48,16 +48,16 @@ export default async function HalamanUtama() {
   ];
   const visibility = new Map(configured.map((section) => [section.sectionKey, section.visible !== false]));
 
-  const panorama = content?.hero?.backgroundImage ?? content?.profile?.coverImage;
   const sections: Record<SectionKey, ReactNode> = {
     hero: <BagianHero data={content?.hero} shortcuts={{
+      profile: visibility.get("profile") !== false,
       statistics: visibility.get("statistics") !== false,
       gallery: visibility.get("gallery") !== false,
     }} />,
     welcome: <BagianPengantarBeranda data={content?.homePage} primaryHeading={visibility.get("hero") === false} />,
     statistics: (
       <>
-        <BagianStatistik demographic={statistikDemografi} backgroundUrl={panorama ? sanityImage(panorama, 1600) : undefined} />
+        <BagianStatistik demographic={statistikDemografi} />
         <BagianIndikatorCMS data={content?.statistics} />
       </>
     ),
